@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MILITARY DRAFT — OFFICIAL CLASSIFICATION</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5f0e8;
+  --paper: #faf7f0;
+  --olive: #5c6b3a;
+  --olive-dark: #3d4a22;
+  --olive-light: #8a9e5a;
+  --tan: #c9b882;
+  --tan-light: #e8ddb5;
+  --khaki: #d4c490;
+  --red: #a63225;
+  --red-light: #c94030;
+  --ink: #1e2018;
+  --ink-soft: #3a3d2e;
+  --ink-muted: #7a7d6a;
+  --border: #b8b090;
+  --border-light: #d8d0b0;
+  --white: #ffffff;
+  --shadow: rgba(60,55,30,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Source Sans 3', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+.bg-pattern {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.bg-pattern::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(60deg, rgba(92,107,58,0.04) 0px, rgba(92,107,58,0.04) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-60deg, rgba(92,107,58,0.04) 0px, rgba(92,107,58,0.04) 1px, transparent 1px, transparent 20px);
+  animation: bgShift 30s linear infinite;
+}
+@keyframes bgShift { from{background-position:0 0} to{background-position:60px 60px} }
+
+.bullet { position:fixed; pointer-events:none; z-index:0; animation:bulletFly linear infinite; opacity:0; }
+@keyframes bulletFly {
+  0%   { transform:translateX(-80px) rotate(-15deg); opacity:0; }
+  5%   { opacity:0.18; }
+  95%  { opacity:0.15; }
+  100% { transform:translateX(110vw) rotate(-15deg); opacity:0; }
+}
+.star-particle {
+  position:fixed; background:var(--olive); border-radius:50%;
+  pointer-events:none; z-index:0; animation:fallDown linear infinite; opacity:0;
+}
+@keyframes fallDown {
+  0%   { transform:translateY(-20px); opacity:0; }
+  10%  { opacity:0.3; }
+  90%  { opacity:0.2; }
+  100% { transform:translateY(105vh); opacity:0; }
+}
+
+/* ── HEADER ── */
+header {
+  position:sticky; top:0; z-index:200;
+  background:var(--olive-dark);
+  border-bottom:3px solid var(--tan);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 48px; height:60px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.25);
+  animation:slideDown 0.6s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes slideDown { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
+.header-brand { display:flex; align-items:center; gap:14px; }
+.header-eagle { font-size:26px; animation:eagleFlap 3s ease-in-out infinite; }
+@keyframes eagleFlap { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(0.85)} }
+.header-name { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:4px; color:var(--tan); }
+.header-divider { width:1px; height:22px; background:rgba(201,184,130,0.4); }
+.header-sub { font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:rgba(201,184,130,0.65); }
+.header-right { display:flex; align-items:center; gap:18px; }
+.live-badge { display:flex; align-items:center; gap:7px; background:rgba(255,255,255,0.07); border:1px solid rgba(201,184,130,0.3); padding:5px 14px; border-radius:2px; }
+.live-dot { width:7px; height:7px; border-radius:50%; background:#5dba4a; box-shadow:0 0 10px #5dba4a; animation:livePulse 1.4s ease-in-out infinite; }
+@keyframes livePulse { 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(93,186,74,0.6)} 50%{transform:scale(1.15);box-shadow:0 0 0 5px rgba(93,186,74,0)} }
+.live-text { font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#5dba4a; }
+.form-code { font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:600; letter-spacing:3px; color:rgba(201,184,130,0.45); }
+
+/* ── HERO ── */
+.hero {
+  position:relative; z-index:1;
+  background:var(--olive-dark);
+  padding:64px 48px 56px;
+  overflow:hidden;
+  border-bottom:4px solid var(--tan);
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 300px 200px at 80% 30%, rgba(138,158,90,0.12) 0%, transparent 70%),
+             radial-gradient(ellipse 200px 300px at 10% 70%, rgba(201,184,130,0.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero::after {
+  content:''; position:absolute; left:0; right:0; bottom:0; height:4px;
+  background:repeating-linear-gradient(90deg, var(--tan) 0px, var(--tan) 20px, var(--olive) 20px, var(--olive) 40px);
+  animation:stripeScroll 3s linear infinite;
+}
+@keyframes stripeScroll { from{background-position:0 0} to{background-position:40px 0} }
+.hero-inner { position:relative; z-index:2; max-width:860px; margin:0 auto; display:flex; align-items:flex-end; justify-content:space-between; gap:40px; }
+.hero-left { flex:1; }
+.hero-eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:16px; animation:fadeInLeft 0.7s ease 0.3s both; }
+@keyframes fadeInLeft { from{opacity:0;transform:translateX(-24px)} to{opacity:1;transform:translateX(0)} }
+.eyebrow-line { width:28px; height:2px; background:var(--tan); }
+.eyebrow-text { font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:var(--tan); }
+.hero-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(64px,10vw,108px); letter-spacing:4px; color:var(--paper); line-height:0.9; margin-bottom:20px; animation:titleReveal 0.8s cubic-bezier(.4,0,.2,1) 0.4s both; }
+@keyframes titleReveal { from{opacity:0;transform:translateY(30px) skewY(2deg)} to{opacity:1;transform:translateY(0) skewY(0)} }
+.hero-title .accent { color:var(--tan); display:block; }
+.hero-desc { font-size:14px; color:rgba(250,247,240,0.6); line-height:1.8; font-weight:300; max-width:460px; animation:fadeInLeft 0.7s ease 0.6s both; }
+.hero-right { flex-shrink:0; text-align:center; animation:fadeInRight 0.8s ease 0.5s both; }
+@keyframes fadeInRight { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:translateX(0)} }
+.insignia-ring { width:110px; height:110px; border:2px solid rgba(201,184,130,0.35); border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative; animation:slowSpin 20s linear infinite; }
+@keyframes slowSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.insignia-inner { width:82px; height:82px; border:2px solid rgba(201,184,130,0.55); border-radius:50%; display:flex; align-items:center; justify-content:center; animation:slowSpin 20s linear infinite reverse; font-size:38px; }
+.insignia-dots { position:absolute; inset:-4px; border-radius:50%; }
+.insignia-dots::before,.insignia-dots::after { content:'★'; position:absolute; font-size:10px; color:var(--tan); }
+.insignia-dots::before { top:10px; left:50%; transform:translateX(-50%); }
+.insignia-dots::after  { bottom:10px; left:50%; transform:translateX(-50%); }
+
+/* ── TICKER ── */
+.ticker { position:relative; z-index:1; background:var(--tan); height:32px; overflow:hidden; display:flex; align-items:center; border-bottom:2px solid var(--khaki); }
+.ticker-inner { display:flex; gap:60px; white-space:nowrap; animation:tickerRoll 22s linear infinite; }
+@keyframes tickerRoll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item { font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--olive-dark); display:flex; align-items:center; gap:12px; }
+.ticker-star { font-size:9px; opacity:0.6; }
+
+/* ── MAIN ── */
+.main { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:48px 48px 80px; }
+
+/* ── SECTION CARDS ── */
+.section-card {
+  background:var(--paper); border:1px solid var(--border-light); border-top:3px solid var(--olive);
+  box-shadow:0 2px 16px var(--shadow), 0 0 0 1px rgba(255,255,255,0.6) inset;
+  margin-bottom:28px; overflow:hidden;
+  opacity:0; transform:translateY(24px);
+  transition:opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+}
+.section-card.visible { opacity:1; transform:translateY(0); }
+.section-card:hover { box-shadow:0 6px 30px rgba(60,55,30,0.18), 0 0 0 1px rgba(255,255,255,0.6) inset; }
+.section-head { background:linear-gradient(135deg,var(--olive-dark),var(--olive)); padding:16px 24px; display:flex; align-items:center; gap:14px; }
+.section-num { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:3px; color:var(--tan); background:rgba(0,0,0,0.25); padding:2px 10px; border:1px solid rgba(201,184,130,0.3); }
+.section-label { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:rgba(250,247,240,0.85); }
+.section-body { padding:28px 24px; }
+
+/* ── GRIDS ── */
+.grid-5 { display:grid; grid-template-columns:2fr 0.7fr 0.8fr 0.8fr 1fr; gap:20px; margin-bottom:20px; }
+.grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:20px; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+/* ── FIELDS ── */
+.field { display:flex; flex-direction:column; gap:7px; }
+.field-label { font-family:'Rajdhani',sans-serif; font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--ink-muted); display:flex; align-items:center; gap:5px; }
+.req { color:var(--red); font-size:13px; line-height:1; }
+.field input, .field select {
+  background:var(--white); border:1.5px solid var(--border);
+  color:var(--ink); font-family:'Source Sans 3',sans-serif;
+  font-size:15px; font-weight:400; padding:10px 14px; outline:none;
+  transition:border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  width:100%; -webkit-appearance:none; appearance:none; border-radius:2px;
+}
+.field input:hover, .field select:hover { border-color:var(--olive-light); }
+.field input:focus, .field select:focus { border-color:var(--olive); box-shadow:0 0 0 3px rgba(92,107,58,0.12); transform:translateY(-1px); }
+.field input::placeholder { color:#c0bda8; font-size:14px; }
+.field select { cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235c6b3a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:36px; }
+
+/* ── QUESTIONS ── */
+.q-table { width:100%; border-collapse:collapse; border:1.5px solid var(--border); }
+.q-thead th { background:linear-gradient(135deg,var(--olive-dark),var(--olive)); font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(250,247,240,0.8); padding:12px 16px; text-align:center; border:none; }
+.q-thead th:first-child { text-align:left; }
+.q-row { border-bottom:1px solid var(--border-light); transition:background 0.2s, transform 0.15s; }
+.q-row:last-child { border-bottom:none; }
+.q-row:hover { background:rgba(92,107,58,0.04); transform:translateX(2px); }
+.q-row:nth-child(even) { background:rgba(245,240,232,0.5); }
+.q-row:nth-child(even):hover { background:rgba(92,107,58,0.06); }
+.q-td-text { padding:14px 16px; font-size:14px; color:var(--ink-soft); display:flex; align-items:center; gap:12px; }
+.q-num { font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; color:var(--ink-muted); min-width:22px; letter-spacing:1px; }
+.q-td-btn { text-align:center; border-left:1px solid var(--border-light); padding:10px 14px; }
+.yn-btn {
+  width:36px; height:36px; border:1.5px solid var(--border);
+  background:var(--white); cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+  font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; letter-spacing:1px;
+  color:var(--ink-muted); border-radius:2px; transition:all 0.18s cubic-bezier(.4,0,.2,1); position:relative; overflow:hidden;
+}
+.yn-btn:hover { border-color:var(--olive-light); color:var(--olive); transform:scale(1.08); box-shadow:0 2px 8px rgba(92,107,58,0.2); }
+.yn-btn:active { transform:scale(0.95); }
+.yn-btn.sel-yes { background:var(--olive); border-color:var(--olive-dark); color:var(--paper); box-shadow:0 3px 12px rgba(92,107,58,0.35); transform:scale(1.05); }
+.yn-btn.sel-no  { background:var(--red); border-color:var(--red-light); color:#fff; box-shadow:0 3px 12px rgba(166,50,37,0.3); transform:scale(1.05); }
+
+/* ── PROGRESS ── */
+.progress-section {
+  background:var(--paper); border:1px solid var(--border-light); border-top:3px solid var(--tan);
+  box-shadow:0 2px 12px var(--shadow); padding:24px; margin-bottom:28px;
+  opacity:0; transform:translateY(24px);
+  transition:opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+.progress-section.visible { opacity:1; transform:translateY(0); }
+.progress-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.progress-lbl { font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--ink-muted); }
+.progress-pct { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:2px; color:var(--olive-dark); transition:color 0.3s; }
+.progress-track { width:100%; height:8px; background:var(--border-light); border-radius:4px; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--olive),var(--olive-light)); border-radius:4px; width:0%; transition:width 0.4s cubic-bezier(.4,0,.2,1); }
+.progress-steps { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+.step-pill { font-family:'Rajdhani',sans-serif; font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 9px; border:1px solid var(--border); color:var(--ink-muted); border-radius:2px; transition:all 0.3s; }
+.step-pill.done { background:var(--olive); border-color:var(--olive-dark); color:var(--paper); }
+
+/* ── SUBMIT ── */
+.submit-section { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s; }
+.submit-section.visible { opacity:1; transform:translateY(0); }
+.submit-box {
+  background:var(--olive-dark); padding:32px 36px;
+  display:flex; align-items:center; justify-content:space-between; gap:32px;
+  position:relative; overflow:hidden;
+  border:1px solid rgba(201,184,130,0.2); box-shadow:0 4px 24px rgba(0,0,0,0.2);
+}
+.submit-box::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(255,255,255,0.015) 8px,rgba(255,255,255,0.015) 16px); }
+.submit-box::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.05),transparent); animation:scanLine 4s ease-in-out infinite; }
+@keyframes scanLine { 0%{left:-60%} 100%{left:120%} }
+.submit-left { position:relative; z-index:1; }
+.submit-warning { font-family:'Rajdhani',sans-serif; font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--tan); margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.submit-warning::before { content:'⚠'; font-size:12px; }
+.submit-note { font-size:12px; color:rgba(250,247,240,0.5); line-height:1.7; font-weight:300; max-width:400px; }
+.submit-btn {
+  position:relative; z-index:1; background:var(--tan); border:none;
+  color:var(--olive-dark); font-family:'Bebas Neue',sans-serif; font-size:17px;
+  letter-spacing:5px; text-transform:uppercase; padding:18px 52px;
+  cursor:pointer; transition:all 0.25s cubic-bezier(.4,0,.2,1); white-space:nowrap; flex-shrink:0; overflow:hidden;
+}
+.submit-btn::before { content:''; position:absolute; top:50%; left:-100%; width:100%; height:200%; background:rgba(255,255,255,0.15); transform:translateY(-50%) skewX(-20deg); transition:left 0.4s ease; }
+.submit-btn:hover::before { left:150%; }
+.submit-btn:hover { background:var(--paper); letter-spacing:7px; box-shadow:0 6px 24px rgba(0,0,0,0.3); transform:translateY(-2px); }
+.submit-btn:active { transform:translateY(0) scale(0.98); }
+.submit-btn:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+
+/* ══════════════════════════════════
+   SUBMISSION OVERLAY — FULL EXPERIENCE
+══════════════════════════════════ */
+.overlay {
+  display:none; position:fixed; inset:0; z-index:9999;
+  align-items:center; justify-content:center;
+  background:rgba(245,240,232,0.0);
+  transition:background 0.5s;
+}
+.overlay.show { display:flex; }
+.overlay.show.faded { background:rgba(245,240,232,0.97); backdrop-filter:blur(6px); }
+
+/* PHASE 1 — Processing Screen (full takeover) */
+.phase-processing {
+  position:fixed; inset:0; background:var(--olive-dark);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+  z-index:10000; opacity:0; pointer-events:none;
+  transition:opacity 0.4s;
+}
+.phase-processing.active { opacity:1; pointer-events:all; }
+
+.proc-header {
+  font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700;
+  letter-spacing:6px; text-transform:uppercase; color:rgba(201,184,130,0.5);
+  margin-bottom:48px;
+}
+
+.proc-eagle { font-size:56px; margin-bottom:24px; animation:eagleFlap 1s ease-in-out infinite; }
+
+.proc-title {
+  font-family:'Bebas Neue',sans-serif; font-size:32px; letter-spacing:6px;
+  color:var(--tan); margin-bottom:40px; text-align:center;
+}
+
+/* Terminal-style log */
+.proc-terminal {
+  width:480px; background:rgba(0,0,0,0.4); border:1px solid rgba(201,184,130,0.2);
+  padding:20px 24px; font-family:'Rajdhani',sans-serif; font-size:13px;
+  font-weight:500; letter-spacing:1px; line-height:2;
+  max-height:220px; overflow:hidden;
+  position:relative;
+}
+
+.proc-terminal::before {
+  content:'';
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.015) 27px, rgba(255,255,255,0.015) 28px);
+  pointer-events:none;
+}
+
+.log-line {
+  display:flex; align-items:center; gap:10px;
+  opacity:0; transform:translateY(4px);
+  transition:opacity 0.3s, transform 0.3s;
+  color:rgba(201,184,130,0.8);
+}
+.log-line.show { opacity:1; transform:translateY(0); }
+.log-prefix { color:var(--olive-light); font-weight:700; min-width:16px; }
+.log-ok   { color:#5dba4a; font-weight:700; }
+.log-warn { color:var(--tan); font-weight:700; }
+
+/* Progress bar in processing */
+.proc-bar-wrap { width:480px; margin-top:28px; }
+.proc-bar-label { font-family:'Rajdhani',sans-serif; font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(201,184,130,0.5); margin-bottom:8px; display:flex; justify-content:space-between; }
+.proc-bar-track { width:100%; height:6px; background:rgba(255,255,255,0.08); border-radius:3px; overflow:hidden; }
+.proc-bar-fill  { height:100%; background:linear-gradient(90deg,var(--olive-light),var(--tan)); border-radius:3px; width:0%; transition:width 0.3s ease; box-shadow:0 0 10px rgba(201,184,130,0.3); }
+
+/* Blinking cursor */
+.cursor {
+  display:inline-block; width:8px; height:14px;
+  background:var(--tan); animation:blink 0.7s steps(1) infinite; vertical-align:middle; margin-left:4px;
+}
+@keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+
+/* PHASE 2 — Success Card */
+.success-card {
+  background:var(--paper); border:1px solid var(--border); border-top:4px solid var(--olive);
+  box-shadow:0 20px 60px rgba(0,0,0,0.2); padding:52px 60px;
+  max-width:560px; width:90%; text-align:center; position:relative;
+  opacity:0; transform:scale(0.9) translateY(16px);
+  transition:opacity 0.5s cubic-bezier(.34,1.56,.64,1), transform 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+.success-card.pop { opacity:1; transform:scale(1) translateY(0); }
+
+.success-stamp {
+  position:absolute; top:20px; right:20px;
+  font-family:'Bebas Neue',sans-serif; font-size:11px; letter-spacing:3px;
+  color:var(--olive); border:2px solid var(--olive); padding:3px 10px;
+  transform:rotate(15deg); opacity:0.45;
+}
+
+.success-eagle { font-size:52px; margin-bottom:16px; display:block; animation:eagleFlap 2s ease-in-out infinite; }
+.success-eyebrow { font-family:'Rajdhani',sans-serif; font-size:10px; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:var(--olive-light); margin-bottom:8px; }
+.success-title { font-family:'Bebas Neue',sans-serif; font-size:42px; letter-spacing:4px; color:var(--olive-dark); margin-bottom:6px; }
+.success-subtitle { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:20px; }
+
+.success-divider { width:60px; height:2px; background:var(--tan); margin:0 auto 20px; }
+
+.success-body { font-size:14px; color:var(--ink-muted); line-height:1.9; font-weight:300; margin-bottom:28px; }
+
+/* Info rows */
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border-light); border:1px solid var(--border); margin-bottom:24px; text-align:left; }
+.info-cell { background:var(--cream); padding:12px 16px; }
+.info-cell-lbl { font-family:'Rajdhani',sans-serif; font-size:9px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:4px; }
+.info-cell-val { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:2px; color:var(--olive-dark); }
+
+/* Result date banner */
+.result-banner {
+  background:var(--olive-dark); border:1px solid rgba(201,184,130,0.25);
+  padding:18px 24px; margin-bottom:28px; position:relative; overflow:hidden;
+}
+.result-banner::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent); animation:scanLine 3s ease-in-out infinite; }
+.result-banner-label { font-family:'Rajdhani',sans-serif; font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(201,184,130,0.55); margin-bottom:6px; }
+.result-banner-date { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:4px; color:var(--tan); }
+.result-banner-note { font-size:11px; color:rgba(201,184,130,0.5); margin-top:4px; font-weight:300; letter-spacing:0.5px; }
+
+.close-btn {
+  background:var(--olive-dark); border:none; color:var(--tan);
+  font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:5px;
+  text-transform:uppercase; padding:14px 40px; cursor:pointer; transition:all 0.2s; width:100%;
+}
+.close-btn:hover { background:var(--olive); letter-spacing:6px; }
+
+/* ── FOOTER ── */
+footer { position:relative; z-index:1; background:var(--olive-dark); border-top:2px solid var(--tan); padding:20px 48px; display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:'Rajdhani',sans-serif; font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:rgba(201,184,130,0.45); }
+.footer-stars { color:var(--tan); font-size:10px; letter-spacing:4px; opacity:0.55; }
+
+@media (max-width:700px) {
+  header { padding:0 18px; }
+  .hero { padding:40px 20px 36px; }
+  .hero-right { display:none; }
+  .main { padding:28px 16px 60px; }
+  .grid-5,.grid-4 { grid-template-columns:1fr 1fr; }
+  .grid-3 { grid-template-columns:1fr 1fr; }
+  .grid-2 { grid-template-columns:1fr; }
+  .submit-box { flex-direction:column; }
+  .info-grid { grid-template-columns:1fr; }
+  footer { flex-direction:column; gap:8px; padding:16px; }
+  .success-card { padding:36px 20px; }
+  .proc-terminal,.proc-bar-wrap { width:90vw; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+
+<!-- ══ PROCESSING SCREEN ══ -->
+<div class="phase-processing" id="phaseProc">
+  <div class="proc-header">Dare Market Joint Task Force — Secure Transmission</div>
+  <div class="proc-eagle">🦅</div>
+  <div class="proc-title">Processing Application<span class="cursor"></span></div>
+  <div class="proc-terminal" id="procTerminal">
+    <div class="log-line" id="log0"><span class="log-prefix">›</span> Initializing secure connection...</div>
+    <div class="log-line" id="log1"><span class="log-prefix">›</span> Verifying identity fields... <span class="log-ok" id="logOk1"></span></div>
+    <div class="log-line" id="log2"><span class="log-prefix">›</span> Encrypting personal data (AES-256)... <span class="log-ok" id="logOk2"></span></div>
+    <div class="log-line" id="log3"><span class="log-prefix">›</span> Cross-referencing national registry... <span class="log-ok" id="logOk3"></span></div>
+    <div class="log-line" id="log4"><span class="log-prefix">›</span> Transmitting to DMJTF Command Server... <span class="log-ok" id="logOk4"></span></div>
+    <div class="log-line" id="log5"><span class="log-prefix">›</span> Assigning draft classification code... <span class="log-ok" id="logOk5"></span></div>
+    <div class="log-line" id="log6"><span class="log-prefix">›</span> Logging to permanent federal record... <span class="log-ok" id="logOk6"></span></div>
+    <div class="log-line" id="log7"><span class="log-prefix log-warn">›</span> <span class="log-warn" id="logFinal"></span></div>
+  </div>
+  <div class="proc-bar-wrap">
+    <div class="proc-bar-label">
+      <span>Transmission Progress</span>
+      <span id="procPct">0%</span>
+    </div>
+    <div class="proc-bar-track">
+      <div class="proc-bar-fill" id="procBarFill"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUCCESS OVERLAY ══ -->
+<div class="overlay" id="overlay">
+  <div class="success-card" id="successCard">
+    <div class="success-stamp">CONFIRMED</div>
+    <span class="success-eagle">🦅</span>
+    <div class="success-eyebrow">Application Submitted</div>
+    <div class="success-title">Draft Received</div>
+    <div class="success-subtitle">Dare Market Joint Task Force</div>
+    <div class="success-divider"></div>
+    <div class="success-body">
+      Your draft classification has been securely transmitted to DMJTF Command and logged in the federal registry. Keep your Draft ID for your records — you will need it on results day.
+    </div>
+
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="info-cell-lbl">Draft ID</div>
+        <div class="info-cell-val" id="cardDraftId">—</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-cell-lbl">Submitted At</div>
+        <div class="info-cell-val" id="cardTime">—</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-cell-lbl">Name</div>
+        <div class="info-cell-val" id="cardName">—</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-cell-lbl">Status</div>
+        <div class="info-cell-val" style="color:#5a8a30">PENDING</div>
+      </div>
+    </div>
+
+    <div class="result-banner">
+      <div class="result-banner-label">Results Announcement Date</div>
+      <div class="result-banner-date">March 20, 2026</div>
+      <div class="result-banner-note">Check back on this date. Your status will be updated at 09:00 hrs EST.</div>
+    </div>
+
+    <button class="close-btn" onclick="closeOverlay()">✓ &nbsp; Acknowledged — Close</button>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-brand">
+    <span class="header-eagle">🦅</span>
+    <span class="header-name">Dare Market</span>
+    <div class="header-divider"></div>
+    <span class="header-sub">Joint Task Force</span>
+  </div>
+  <div class="header-right">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span class="live-text">Accepting Recruits</span>
+    </div>
+    <span class="form-code">MDF-7741-B</span>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Official Classification Notice</span>
+      </div>
+      <div class="hero-title">Military<span class="accent">Draft</span></div>
+      <div class="hero-desc">Complete all sections accurately and truthfully. This document is classified and submitted directly to the Dare Market Joint Task Force command. Misrepresentation is a federal offense.</div>
+    </div>
+    <div class="hero-right">
+      <div class="insignia-ring">
+        <div class="insignia-dots"></div>
+        <div class="insignia-inner">🦅</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-star">★</span> All recruits must report immediately <span class="ticker-star">★</span></span>
+    <span class="ticker-item">Form MDF-7741-B — mandatory completion required <span class="ticker-star">★</span></span>
+    <span class="ticker-item">Results will be announced on March 20, 2026 <span class="ticker-star">★</span></span>
+    <span class="ticker-item">Dare Market Joint Task Force — Operation Draft <span class="ticker-star">★</span></span>
+    <span class="ticker-item"><span class="ticker-star">★</span> All recruits must report immediately <span class="ticker-star">★</span></span>
+    <span class="ticker-item">Form MDF-7741-B — mandatory completion required <span class="ticker-star">★</span></span>
+    <span class="ticker-item">Results will be announced on March 20, 2026 <span class="ticker-star">★</span></span>
+    <span class="ticker-item">Dare Market Joint Task Force — Operation Draft <span class="ticker-star">★</span></span>
+  </div>
+</div>
+
+<!-- ══ FORM ══ -->
+<div class="main">
+  <form id="draftForm" novalidate>
+
+    <div class="section-card">
+      <div class="section-head"><span class="section-num">01</span><span class="section-label">Personal Identification</span></div>
+      <div class="section-body">
+        <div class="grid-5">
+          <div class="field"><div class="field-label">Full Name <span class="req">*</span></div><input type="text" id="name" placeholder="Last, First M." required></div>
+          <div class="field"><div class="field-label">Age <span class="req">*</span></div><input type="number" id="age" placeholder="00" min="17" max="99" required></div>
+          <div class="field"><div class="field-label">Weight (lbs) <span class="req">*</span></div><input type="number" id="weight" placeholder="000" required></div>
+          <div class="field"><div class="field-label">Height <span class="req">*</span></div><input type="text" id="height" placeholder="5'11&quot;" required></div>
+          <div class="field"><div class="field-label">Date of Birth <span class="req">*</span></div><input type="date" id="dob" required></div>
+        </div>
+        <div class="grid-4">
+          <div class="field"><div class="field-label">Service Branch</div><select id="branch"><option value="">— Select —</option><option>Army</option><option>Navy</option><option>Marines</option><option>Air Force</option><option>Special Forces</option><option>Dare Market Ops</option></select></div>
+          <div class="field"><div class="field-label">Blood Type</div><select id="blood"><option value="">— Unknown —</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+          <div class="field"><div class="field-label">Preferred Rank</div><select id="rank"><option value="">— Unassigned —</option><option>Private</option><option>Corporal</option><option>Sergeant</option><option>Lieutenant</option><option>Captain</option><option>Commander</option><option>General</option></select></div>
+          <div class="field"><div class="field-label">Nationality</div><input type="text" id="nationality" placeholder="e.g. American"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head"><span class="section-num">02</span><span class="section-label">Aptitude Assessment</span></div>
+      <div class="section-body" style="padding:0">
+        <table class="q-table">
+          <thead class="q-thead"><tr><th>Question</th><th>Yes</th><th>No</th></tr></thead>
+          <tbody id="qRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head"><span class="section-num">03</span><span class="section-label">Authorization</span></div>
+      <div class="section-body">
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="field"><div class="field-label">Reviewed By</div><input type="text" id="reviewer" placeholder="Commanding Officer Name"></div>
+          <div class="field"><div class="field-label">Date</div><input type="text" id="dateField" placeholder="DD / MM / YYYY"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><div class="field-label">Candidate Signature <span class="req">*</span></div><input type="text" id="signature" placeholder="Sign here" style="font-style:italic" required></div>
+          <div class="field"><div class="field-label">Service ID (Last 4)</div><input type="text" id="serviceId" placeholder="XXXX" maxlength="10"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-section" id="progressSection">
+      <div class="progress-top">
+        <span class="progress-lbl">Form Completion</span>
+        <span class="progress-pct" id="pctText">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-steps">
+        <span class="step-pill" id="pill-name">Full Name</span>
+        <span class="step-pill" id="pill-age">Age</span>
+        <span class="step-pill" id="pill-weight">Weight</span>
+        <span class="step-pill" id="pill-height">Height</span>
+        <span class="step-pill" id="pill-dob">DOB</span>
+        <span class="step-pill" id="pill-questions">Questions</span>
+        <span class="step-pill" id="pill-signature">Signature</span>
+      </div>
+    </div>
+
+    <div class="submit-section" id="submitSection">
+      <div class="submit-box">
+        <div class="submit-left">
+          <div class="submit-warning">Legal Notice</div>
+          <p class="submit-note">By submitting this form, you confirm that all information provided is accurate and truthful. Falsification of draft documents is a federal offense under 18 U.S.C. § 1001.</p>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Draft Notice</button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<footer>
+  <span class="footer-left">© Dare Market Joint Task Force — Classified Document</span>
+  <div><span class="footer-stars">★ ★ ★ ★ ★</span></div>
+</footer>
+
+<script>
+// ── Questions ──
+const questions = [
+  "Do you know how to run?",
+  "Do you know how to fly an airplane?",
+  "Study qualifications?",
+  "Do you know how to shoot?",
+  "Do you know how to swim?",
+  "Do you know basic healthcare?",
+  "Do you have combat experience?",
+  "Are you physically fit?",
+  "Are you mentally stable?",
+  "Are you ready to serve?",
+  "Do you know daremarket?"
+];
+
+const qRows = document.getElementById('qRows');
+const answers = {};
+
+questions.forEach((q, i) => {
+  const tr = document.createElement('tr');
+  tr.className = 'q-row';
+  tr.innerHTML = `<td class="q-td-text"><span class="q-num">${String(i+1).padStart(2,'0')}</span>${q}</td><td class="q-td-btn"><button type="button" class="yn-btn" id="yes-${i}" onclick="pick(${i},'yes')">Y</button></td><td class="q-td-btn"><button type="button" class="yn-btn" id="no-${i}" onclick="pick(${i},'no')">N</button></td>`;
+  qRows.appendChild(tr);
+});
+
+function pick(i, val) {
+  answers[i] = val;
+  document.getElementById(`yes-${i}`).className = 'yn-btn' + (val==='yes' ? ' sel-yes' : '');
+  document.getElementById(`no-${i}`).className  = 'yn-btn' + (val==='no'  ? ' sel-no'  : '');
+  updateProgress();
+}
+
+// ── Date ──
+const t = new Date();
+document.getElementById('dateField').value = String(t.getDate()).padStart(2,'0') + ' / ' + String(t.getMonth()+1).padStart(2,'0') + ' / ' + t.getFullYear();
+
+// ── Progress ──
+const requiredFields = ['name','age','weight','height','dob','signature'];
+const pillMap = { name:'pill-name', age:'pill-age', weight:'pill-weight', height:'pill-height', dob:'pill-dob', signature:'pill-signature' };
+
+function updateProgress() {
+  let filled = 0, total = requiredFields.length + questions.length;
+  requiredFields.forEach(id => {
+    const done = document.getElementById(id)?.value.trim().length > 0;
+    if (done) filled++;
+    const pill = document.getElementById(pillMap[id]);
+    if (pill) pill.className = 'step-pill' + (done ? ' done' : '');
+  });
+  const qDone = Object.keys(answers).length;
+  filled += qDone;
+  const qpill = document.getElementById('pill-questions');
+  if (qpill) qpill.className = 'step-pill' + (qDone === questions.length ? ' done' : '');
+  const pct = Math.round(filled / total * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('pctText').textContent = pct + '%';
+}
+
+requiredFields.forEach(id => document.getElementById(id)?.addEventListener('input', updateProgress));
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.section-card,.progress-section,.submit-section').forEach((el,i) => {
+  el.style.transitionDelay = (i*0.08)+'s'; observer.observe(el);
+});
+
+// ── Bullets ──
+const bulletSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="14" viewBox="0 0 40 14"><ellipse cx="30" cy="7" rx="9" ry="5" fill="#5c6b3a" opacity="0.7"/><rect x="0" y="5" width="32" height="4" rx="2" fill="#8a9e5a" opacity="0.55"/><ellipse cx="31" cy="7" rx="8" ry="4.5" fill="#3d4a22" opacity="0.5"/></svg>`;
+function spawnBullet() {
+  const el = document.createElement('div'); el.className = 'bullet'; el.innerHTML = bulletSVG;
+  const top = 10 + Math.random()*80, dur = 6+Math.random()*8, delay = Math.random()*2;
+  el.style.cssText = `top:${top}vh;animation-duration:${dur}s;animation-delay:${delay}s;`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), (dur+delay+1)*1000);
+}
+setInterval(spawnBullet, 2200);
+for(let i=0;i<3;i++) setTimeout(spawnBullet, i*700);
+
+function spawnStar() {
+  const el = document.createElement('div'); el.className = 'star-particle';
+  const left=Math.random()*100, dur=8+Math.random()*12, delay=Math.random()*4, size=2+Math.random()*4;
+  el.style.cssText = `left:${left}vw;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;`;
+  document.body.appendChild(el); setTimeout(()=>el.remove(),(dur+delay+1)*1000);
+}
+setInterval(spawnStar,1000); for(let i=0;i<8;i++) setTimeout(spawnStar,i*300);
+
+// ══════════════════════════════════
+// SUBMIT — THE FULL ILLUSION SEQUENCE
+// ══════════════════════════════════
+document.getElementById('draftForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const age  = document.getElementById('age').value.trim();
+  const sig  = document.getElementById('signature').value.trim();
+  const dob  = document.getElementById('dob').value.trim();
+
+  if (!name || !age || !sig || !dob) {
+    const missing = [];
+    if (!name) missing.push('Full Name');
+    if (!age)  missing.push('Age');
+    if (!dob)  missing.push('Date of Birth');
+    if (!sig)  missing.push('Candidate Signature');
+    alert('⚠ Required fields missing:\n\n' + missing.map(m=>'  — '+m).join('\n'));
+    return;
+  }
+
+  // Disable button
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Transmitting...';
+
+  // Generate IDs
+  const draftId  = 'DM-' + Math.random().toString(36).substr(2,3).toUpperCase() + '-' + Date.now().toString().substr(-4);
+  const now      = new Date();
+  const timeStr  = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+
+  // Show processing screen
+  const proc = document.getElementById('phaseProc');
+  proc.classList.add('active');
+
+  // Step-by-step log animation
+  const steps = [
+    { log: 0, ok: null,    pct: 5,  delay: 400  },
+    { log: 1, ok: 'logOk1', txt:'OK',  pct: 20, delay: 900  },
+    { log: 2, ok: 'logOk2', txt:'OK',  pct: 35, delay: 1600 },
+    { log: 3, ok: 'logOk3', txt:'OK',  pct: 52, delay: 2400 },
+    { log: 4, ok: 'logOk4', txt:'SENT',pct: 70, delay: 3300 },
+    { log: 5, ok: 'logOk5', txt:'OK',  pct: 82, delay: 4100 },
+    { log: 6, ok: 'logOk6', txt:'OK',  pct: 93, delay: 4800 },
+    { log: 7, ok: null,     final:'APPLICATION CONFIRMED — DRAFT ID: '+draftId, pct: 100, delay: 5600 },
+  ];
+
+  steps.forEach(s => {
+    setTimeout(() => {
+      // Show log line
+      const line = document.getElementById('log'+s.log);
+      if (line) line.classList.add('show');
+      // Show OK badge
+      if (s.ok) { const ok = document.getElementById(s.ok); if(ok) ok.textContent = '[ '+s.txt+' ]'; }
+      if (s.final) { const f = document.getElementById('logFinal'); if(f) f.textContent = s.final; }
+      // Advance bar
+      document.getElementById('procBarFill').style.width = s.pct + '%';
+      document.getElementById('procPct').textContent     = s.pct + '%';
+    }, s.delay);
+  });
+
+  // After processing done → fade out proc, show success card
+  setTimeout(() => {
+    proc.style.transition = 'opacity 0.6s';
+    proc.style.opacity    = '0';
+    setTimeout(() => {
+      proc.classList.remove('active');
+      proc.style.opacity = '';
+      proc.style.transition = '';
+
+      // Populate success card
+      document.getElementById('cardDraftId').textContent = draftId;
+      document.getElementById('cardTime').textContent    = timeStr;
+      document.getElementById('cardName').textContent    = name.toUpperCase().split(' ').map(w=>w.slice(0,6)).join(' ');
+
+      // Show overlay
+      const overlay = document.getElementById('overlay');
+      overlay.classList.add('show');
+      requestAnimationFrame(()=>requestAnimationFrame(()=> overlay.classList.add('faded')));
+
+      // Pop card
+      setTimeout(()=> document.getElementById('successCard').classList.add('pop'), 100);
+
+    }, 600);
+  }, 6400);
+});
+
+function closeOverlay() {
+  const overlay = document.getElementById('overlay');
+  overlay.classList.remove('faded');
+  setTimeout(()=> overlay.classList.remove('show'), 400);
+  // Re-enable button
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = false;
+  btn.textContent = 'Submit Draft Notice';
+}
+</script>
+</body>
+</html>
